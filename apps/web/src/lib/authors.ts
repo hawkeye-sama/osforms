@@ -34,6 +34,7 @@ const AUTHORS: Author[] = [
     ],
     image: '/profile-pic.webp',
     links: [
+      { label: 'bahroze.com', url: 'https://www.bahroze.com' },
       { label: 'GitHub', url: 'https://github.com/hawkeye-sama' },
       {
         label: 'Biz of Dev profile',

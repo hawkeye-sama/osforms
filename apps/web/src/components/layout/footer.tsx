@@ -103,7 +103,17 @@ export function Footer() {
 
       <div className="border-border/40 mx-auto mt-12 max-w-5xl border-t pt-8 text-center">
         <p className="text-muted-foreground text-xs">
-          © {new Date().getFullYear()} OSForms. Open source, MIT License.
+          © {new Date().getFullYear()} OSForms. Open source, MIT License. Built
+          by{' '}
+          <a
+            href="https://www.bahroze.com"
+            target="_blank"
+            rel="noopener"
+            className="hover:text-foreground underline underline-offset-2 transition-colors"
+          >
+            Bahroze Ali
+          </a>
+          .
         </p>
       </div>
     </footer>
