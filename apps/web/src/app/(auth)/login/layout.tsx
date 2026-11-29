@@ -9,7 +9,9 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  robots: { index: false, follow: true },
+  // Indexable on purpose: brand searches like "osforms login" land here
+  // (GSC, Nov 2026). Kept out of the sitemap.
+  robots: { index: true, follow: true },
   alternates: { canonical: `${SITE_URL}/login` },
   openGraph: {
     title: `${TITLE} | OSForms`,
