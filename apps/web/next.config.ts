@@ -45,6 +45,27 @@ const nextConfig: NextConfig = {
         destination: '/:slug',
         permanent: true,
       },
+      // Mintlify prefixes Markdown links with the /docs base path, so links
+      // written as /docs/... rendered as /docs/docs/... (404s in GSC, Dec 2026).
+      // Content is fixed; this catches any cached or external copies.
+      {
+        source: '/docs/docs/:path*',
+        destination: '/docs/:path*',
+        permanent: true,
+      },
+      // Docs sections reached without the /docs prefix (e.g. a docs link
+      // rendered relative to the site root) go to the real docs page. `:path+`
+      // leaves the bare section paths (/integrations etc.) free for site pages.
+      ...['api-reference', 'core', 'sdk', 'integrations'].map((section) => ({
+        source: `/${section}/:path+`,
+        destination: `/docs/${section}/:path*`,
+        permanent: true,
+      })),
+      ...['quickstart', 'introduction'].map((page) => ({
+        source: `/${page}`,
+        destination: `/docs/${page}`,
+        permanent: true,
+      })),
       // Next.js also serves the homepage at /index; GSC flagged it as a
       // duplicate. Collapse it onto the canonical root.
       {

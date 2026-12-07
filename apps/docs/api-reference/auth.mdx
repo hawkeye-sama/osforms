@@ -1,5 +1,6 @@
 ---
-title: 'Auth'
+title: 'Auth API: Signup, Login and Sessions'
+sidebarTitle: 'Auth'
 description: 'OSForms auth API: sign up with email and password, verify the 6-digit email code, log in, log out, read or update the current user, and connect Google OAuth.'
 ---
 
@@ -7,7 +8,7 @@ OSForms uses email and password with a 6-digit email code for verification. Logg
 
 <Note>
   For server-to-server access to submissions, create an [API
-  key](/docs/api-reference/pull-submissions) instead of using a login session.
+  key](/api-reference/pull-submissions) instead of using a login session.
 </Note>
 
 ## Sign up
@@ -170,7 +171,7 @@ GET /api/auth/me
 }
 ```
 
-Returns `401` if not logged in. For this month's submission usage, see `usage` in [`GET /api/v1/forms`](/docs/api-reference/forms#list-forms).
+Returns `401` if not logged in. For this month's submission usage, see `usage` in [`GET /api/v1/forms`](/api-reference/forms#list-forms).
 
 ## Update profile
 

@@ -1,5 +1,6 @@
 ---
-title: 'Integrations'
+title: 'Integrations API: Email, Sheets and Webhooks'
+sidebarTitle: 'Integrations'
 description: 'OSForms integrations API: add Resend email, Google Sheets and webhook integrations to a form, update or delete them, check status, and send a test.'
 ---
 
@@ -53,14 +54,14 @@ POST /api/v1/integrations
 
 ### EMAIL config
 
-| Field       | Required | Description                                                                                        |
-| ----------- | -------- | -------------------------------------------------------------------------------------------------- |
-| `provider`  | Yes      | `"resend"`. (`sendgrid` and `smtp` are accepted but not implemented yet)                           |
-| `apiKey`    | Yes      | Resend API key (`re_...`). Checked when an email is sent, not when the config is saved             |
-| `from`      | Yes      | Sender address on your verified Resend domain                                                      |
-| `to`        | Yes      | Array of recipient addresses, at least one                                                         |
-| `subject`   | No       | Default `"New Form Submission"`. The form name is appended: `"{subject} - {form name}"`            |
-| `autoReply` | No       | Confirmation email to the person who submitted. See [Resend](/docs/integrations/resend#auto-reply) |
+| Field       | Required | Description                                                                                   |
+| ----------- | -------- | --------------------------------------------------------------------------------------------- |
+| `provider`  | Yes      | `"resend"`. (`sendgrid` and `smtp` are accepted but not implemented yet)                      |
+| `apiKey`    | Yes      | Resend API key (`re_...`). Checked when an email is sent, not when the config is saved        |
+| `from`      | Yes      | Sender address on your verified Resend domain                                                 |
+| `to`        | Yes      | Array of recipient addresses, at least one                                                    |
+| `subject`   | No       | Default `"New Form Submission"`. The form name is appended: `"{subject} - {form name}"`       |
+| `autoReply` | No       | Confirmation email to the person who submitted. See [Resend](/integrations/resend#auto-reply) |
 
 ### WEBHOOK config
 
@@ -73,7 +74,7 @@ POST /api/v1/integrations
 
 ### GOOGLE_SHEETS config
 
-Google Sheets is connected through Google OAuth from the form's **Integrations** tab, not with this endpoint. See [Google Sheets](/docs/integrations/google-sheets).
+Google Sheets is connected through Google OAuth from the form's **Integrations** tab, not with this endpoint. See [Google Sheets](/integrations/google-sheets).
 
 ## Get an integration
 
@@ -145,4 +146,4 @@ GET /api/v1/integrations/{id}/status
 
 Returns `type`, `name`, and `enabled`. For Google Sheets it also returns `connectedEmail`, `spreadsheetId`, `spreadsheetUrl`, and `sheetName`.
 
-Per-submission success or failure is in the [integration logs](/docs/api-reference/forms#integration-logs-for-a-submission).
+Per-submission success or failure is in the [integration logs](/api-reference/forms#integration-logs-for-a-submission).

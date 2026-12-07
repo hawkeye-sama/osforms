@@ -222,18 +222,18 @@ The schema type also lists `date`, `file`, and `divider`. They aren't in the bui
 
 ## Common field properties
 
-| Property           | Type               | Required         | Description                                                             |
-| ------------------ | ------------------ | ---------------- | ----------------------------------------------------------------------- |
-| `id`               | `string`           | Yes              | Unique within the form. Used as the key in submissions.                 |
-| `type`             | `FieldType`        | Yes              | One of the types above.                                                 |
-| `label`            | `string`           | Yes              | Question text shown to the user.                                        |
-| `required`         | `boolean`          | Yes (TypeScript) | Whether an answer is needed. Treated as `false` if omitted at runtime.  |
-| `description`      | `string`           | No               | Helper text displayed below the label.                                  |
-| `placeholder`      | `string`           | No               | Input placeholder text.                                                 |
-| `options`          | `FieldOption[]`    | For choice types | Array of `{ id, label, value }`.                                        |
-| `validation`       | `FieldValidation`  | No               | See below.                                                              |
-| `conditionalLogic` | `ConditionalLogic` | No               | Show/hide rules. See [Conditional Logic](/docs/core/conditional-logic). |
-| `config`           | `FieldConfig`      | No               | Type-specific config.                                                   |
+| Property           | Type               | Required         | Description                                                            |
+| ------------------ | ------------------ | ---------------- | ---------------------------------------------------------------------- |
+| `id`               | `string`           | Yes              | Unique within the form. Used as the key in submissions.                |
+| `type`             | `FieldType`        | Yes              | One of the types above.                                                |
+| `label`            | `string`           | Yes              | Question text shown to the user.                                       |
+| `required`         | `boolean`          | Yes (TypeScript) | Whether an answer is needed. Treated as `false` if omitted at runtime. |
+| `description`      | `string`           | No               | Helper text displayed below the label.                                 |
+| `placeholder`      | `string`           | No               | Input placeholder text.                                                |
+| `options`          | `FieldOption[]`    | For choice types | Array of `{ id, label, value }`.                                       |
+| `validation`       | `FieldValidation`  | No               | See below.                                                             |
+| `conditionalLogic` | `ConditionalLogic` | No               | Show/hide rules. See [Conditional Logic](/core/conditional-logic).     |
+| `config`           | `FieldConfig`      | No               | Type-specific config.                                                  |
 
 ## Validation reference
 

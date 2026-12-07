@@ -9,11 +9,21 @@ import { AuthCard } from '@/components/auth/auth-card';
 import { AuthLayout } from '@/components/auth/auth-layout';
 import { Button } from '@/components/ui/button';
 import { OTPInput } from '@/components/ui/otp-input';
+import { trackEvent } from '@/lib/analytics';
+import {
+  clearPendingVerificationEmail,
+  getPendingVerificationEmail,
+} from '@/lib/pending-verification';
 
 function VerifyEmailPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const emailParam = searchParams.get('email') || '';
+  // Normally handed over in sessionStorage; ?email= is the manual fallback.
+  // This subtree renders client-only (useSearchParams under Suspense), so
+  // reading sessionStorage here can't cause a hydration mismatch.
+  const [emailParam] = useState(
+    () => searchParams.get('email') || getPendingVerificationEmail()
+  );
 
   const [otp, setOtp] = useState('');
   const [loading, setLoading] = useState(false);
@@ -60,6 +70,8 @@ function VerifyEmailPage() {
 
       setSuccess(true);
       toast.success('Email verified successfully!');
+      trackEvent('email_verified');
+      clearPendingVerificationEmail();
 
       // Redirect to onboarding after short delay
       setTimeout(() => {

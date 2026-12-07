@@ -89,7 +89,7 @@ export function LandingPage({ recentPosts }: LandingPageProps) {
               asChild
               className="button-glow h-14 rounded-full px-10 text-base"
             >
-              <Link href="/signup">
+              <Link href="/signup" data-cta="home_hero">
                 Start Building Now
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
@@ -404,7 +404,7 @@ export function LandingPage({ recentPosts }: LandingPageProps) {
                 asChild
                 className="button-glow h-14 rounded-full px-10 text-base"
               >
-                <Link href="/signup">
+                <Link href="/signup" data-cta="home_final">
                   Get Started Free
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>

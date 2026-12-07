@@ -201,7 +201,9 @@ export default function HtmlFormGeneratorPage() {
                 size="lg"
                 className="focus-visible:ring-offset-background px-6"
               >
-                <Link href="/signup">Get Started Free →</Link>
+                <Link href="/signup" data-cta="tool_form_generator">
+                  Get Started Free →
+                </Link>
               </Button>
               <Button
                 asChild

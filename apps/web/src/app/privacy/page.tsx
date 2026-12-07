@@ -1,10 +1,10 @@
 'use client';
 
-import Link from 'next/link';
-
+import { AnalyticsChoice } from '@/components/analytics/analytics-choice';
 import { ScrollReveal } from '@/components/landing/scroll-reveal';
+import { Footer } from '@/components/layout/footer';
+import { LandingNavbar } from '@/components/layout/landing-navbar';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 
 export default function PrivacyPage() {
   return (
@@ -13,54 +13,10 @@ export default function PrivacyPage() {
       <div className="bg-grid-glow pointer-events-none fixed inset-0" />
 
       {/* ─── Header (Mirrored from Landing) ──────────────── */}
-      <header className="border-border/40 bg-background/80 sticky top-0 z-50 w-full border-b backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-8">
-          <Link
-            href="/"
-            className="text-base font-semibold tracking-tight transition-opacity hover:opacity-80"
-          >
-            OSForms
-          </Link>
-          <nav className="hidden items-center gap-6 text-sm md:flex">
-            <Link
-              href="/docs"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Docs
-            </Link>
-            <Link
-              href="/pricing"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Pricing
-            </Link>
-            <Link
-              href="https://github.com/hawkeye-sama/osforms"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              GitHub
-            </Link>
-          </nav>
-          <div className="flex items-center gap-3">
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-              className="hidden sm:inline-flex"
-            >
-              <Link href="/login">Sign In</Link>
-            </Button>
-            <Button size="sm" asChild className="button-glow">
-              <Link href="/signup">Get Started</Link>
-            </Button>
-          </div>
-        </div>
-      </header>
+      <LandingNavbar />
 
       {/* ─── Main Content ────────────────────────────────── */}
-      <main className="relative px-8 py-24">
+      <main className="relative px-8 pt-36 pb-24">
         <div className="mx-auto max-w-180">
           <ScrollReveal>
             <div className="mb-10 flex flex-col items-start gap-4">
@@ -68,12 +24,7 @@ export default function PrivacyPage() {
                 variant="outline"
                 className="border-border-strong text-muted-foreground"
               >
-                Last updated:{' '}
-                {new Date().toLocaleDateString('en-US', {
-                  month: 'long',
-                  day: 'numeric',
-                  year: 'numeric',
-                })}
+                Last updated: December 7, 2026
               </Badge>
               <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
                 Privacy Policy
@@ -140,6 +91,42 @@ export default function PrivacyPage() {
                   </li>
                 </ul>
 
+                <h3 id="analytics" className="mt-6 mb-3 scroll-mt-24 text-xl">
+                  Website Analytics
+                </h3>
+                <p>
+                  osforms.com uses Google Analytics on its pages, including the
+                  dashboard, to see how the site is used: page views, time on
+                  page, scrolling, clicks on links to other sites, and three
+                  sign-up steps (clicks on &quot;Get Started&quot; buttons,
+                  account creation, and email verification). This tells me which
+                  guides are useful and whether they lead to signups. None of
+                  this includes your name, email address, or form data, and
+                  Google Analytics never receives the contents of your forms or
+                  submissions. It does set cookies and receive your IP address
+                  and browser details.
+                </p>
+                <p className="mt-4">
+                  If you visit from Europe, Google Analytics only loads after
+                  you accept it in the cookie banner. Everywhere else it loads
+                  by default. Either way, you can change your choice for this
+                  browser here:
+                </p>
+                <AnalyticsChoice />
+                <p>
+                  Blocking cookies in your browser or the{' '}
+                  <a
+                    href="https://tools.google.com/dlpage/gaoptout"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground underline underline-offset-4"
+                  >
+                    Google Analytics opt-out add-on
+                  </a>{' '}
+                  also work. Self-hosted OSForms instances do not report to this
+                  analytics account.
+                </p>
+
                 <div className="bg-background/50 border-border-strong not-prose my-8 rounded-lg border p-6">
                   <h4 className="text-foreground mt-0 mb-2 flex items-center gap-2 font-semibold">
                     Google API Services User Data Policy
@@ -183,6 +170,10 @@ export default function PrivacyPage() {
                     or Google Sheets).
                   </li>
                   <li>
+                    With Google Analytics, for the website usage data described
+                    in Website Analytics above.
+                  </li>
+                  <li>
                     To comply with legal obligations or protect my rights.
                   </li>
                 </ul>
@@ -205,99 +196,7 @@ export default function PrivacyPage() {
         </div>
       </main>
 
-      {/* ─── Footer (Mirrored from Landing) ──────────────── */}
-      <footer className="border-border/40 bg-card/20 border-t px-8 py-16 backdrop-blur-sm">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 sm:grid-cols-4">
-          <div>
-            <div className="text-base font-semibold">OSForms</div>
-            <p className="text-muted-foreground mt-3 text-sm">
-              Built by a dev,
-              <br />
-              for developers.
-            </p>
-          </div>
-
-          <div>
-            <div className="text-foreground mb-3 text-sm font-semibold">
-              Product
-            </div>
-            <nav className="flex flex-col gap-2">
-              <Link
-                href="/pricing"
-                className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-              >
-                Pricing
-              </Link>
-              <Link
-                href="https://github.com/hawkeye-sama/osforms"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-              >
-                GitHub
-              </Link>
-              <Link
-                href="/changelog"
-                className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-              >
-                Changelog
-              </Link>
-            </nav>
-          </div>
-
-          <div>
-            <div className="text-foreground mb-3 text-sm font-semibold">
-              Resources
-            </div>
-            <nav className="flex flex-col gap-2">
-              <Link
-                href="/docs"
-                className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-              >
-                Docs
-              </Link>
-              <Link
-                href="/blog"
-                className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-              >
-                Blog
-              </Link>
-              <Link
-                href="/support"
-                className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-              >
-                Support
-              </Link>
-            </nav>
-          </div>
-
-          <div>
-            <div className="text-foreground mb-3 text-sm font-semibold">
-              Legal
-            </div>
-            <nav className="flex flex-col gap-2">
-              <Link
-                href="/privacy"
-                className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-              >
-                Privacy
-              </Link>
-              <Link
-                href="/terms"
-                className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-              >
-                Terms
-              </Link>
-            </nav>
-          </div>
-        </div>
-
-        <div className="border-border/40 mx-auto mt-12 max-w-7xl border-t pt-8 text-center">
-          <p className="text-muted-foreground text-xs">
-            © {new Date().getFullYear()} OSForms. Open source, MIT License.
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

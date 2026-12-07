@@ -72,7 +72,9 @@ export function LandingNavbar() {
             <Link href="/login">Sign In</Link>
           </Button>
           <Button size="sm" asChild className="button-glow">
-            <Link href="/signup">Get Started</Link>
+            <Link href="/signup" data-cta="navbar">
+              Get Started
+            </Link>
           </Button>
         </div>
       </div>

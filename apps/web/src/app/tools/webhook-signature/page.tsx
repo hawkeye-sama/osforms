@@ -489,7 +489,9 @@ export default function WebhookSignaturePage() {
                 size="lg"
                 className="focus-visible:ring-offset-background px-6"
               >
-                <Link href="/signup">Get Started Free →</Link>
+                <Link href="/signup" data-cta="tool_webhook_signature">
+                  Get Started Free →
+                </Link>
               </Button>
               <Button
                 asChild

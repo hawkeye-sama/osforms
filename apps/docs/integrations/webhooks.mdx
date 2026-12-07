@@ -1,5 +1,6 @@
 ---
-title: 'Webhooks'
+title: 'Webhooks: Send Form Submissions to Your URL'
+sidebarTitle: 'Webhooks'
 description: 'Send every OSForms form submission to your own URL as a JSON webhook, signed with HMAC-SHA256 in the X-osforms-Signature header, with a 30-second timeout.'
 ---
 
@@ -34,7 +35,7 @@ OSForms sends a `POST` request with `Content-Type: application/json` and `User-A
 
 `data` holds exactly what was submitted. Keys are your input `name` attributes (HTML forms) or field IDs (forms built with the form builder or `@osforms/react`).
 
-Through the [API](/docs/api-reference/integrations#webhook-config) you can also switch the method to `PUT` or `PATCH` and add custom headers, such as an `Authorization` header for your endpoint.
+Through the [API](/api-reference/integrations#webhook-config) you can also switch the method to `PUT` or `PATCH` and add custom headers, such as an `Authorization` header for your endpoint.
 
 <Warning>
   Saving the webhook in the dashboard always resets the method to `POST` and
@@ -92,7 +93,7 @@ Webhooks are not retried. If your endpoint returns a non-2xx status or times out
 - You get an in-app notification and an email alert
 - You can see the error in the submission's integration logs in the dashboard
 
-Missed a delivery? Fetch the submission with the [Pull Submissions](/docs/api-reference/pull-submissions) API.
+Missed a delivery? Fetch the submission with the [Pull Submissions](/api-reference/pull-submissions) API.
 
 ## Timeout
 

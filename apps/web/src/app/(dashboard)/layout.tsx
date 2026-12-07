@@ -8,6 +8,7 @@ import { Navbar } from '@/components/dashboard/navbar';
 import { Sidebar } from '@/components/dashboard/sidebar';
 import { Footer } from '@/components/layout/footer';
 import { Spinner } from '@/components/ui/spinner';
+import { setPendingVerificationEmail } from '@/lib/pending-verification';
 
 interface User {
   _id: string;
@@ -45,9 +46,8 @@ export default function DashboardLayout({
           pathname !== '/verify-email' &&
           !pathname.startsWith('/verify-email')
         ) {
-          router.push(
-            `/verify-email?email=${encodeURIComponent(data.user.email)}`
-          );
+          setPendingVerificationEmail(data.user.email);
+          router.push('/verify-email');
           return;
         }
 

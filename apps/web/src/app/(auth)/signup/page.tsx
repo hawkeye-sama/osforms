@@ -11,6 +11,8 @@ import { AuthCard } from '@/components/auth/auth-card';
 import { AuthLayout } from '@/components/auth/auth-layout';
 import { Button } from '@/components/ui/button';
 import { FormField } from '@/components/ui/form-field';
+import { trackEvent } from '@/lib/analytics';
+import { setPendingVerificationEmail } from '@/lib/pending-verification';
 import {
   getRecaptchaToken,
   RECAPTCHA_SCRIPT_SRC,
@@ -199,10 +201,12 @@ export default function SignupPage() {
       }
 
       toast.success('Account created!');
+      trackEvent('sign_up', { method: 'email' });
 
       // Check if verification is required
       if (data.requiresVerification) {
-        router.push(`/verify-email?email=${encodeURIComponent(email)}`);
+        setPendingVerificationEmail(email);
+        router.push('/verify-email');
       } else {
         router.push('/onboarding');
       }

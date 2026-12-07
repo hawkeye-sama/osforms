@@ -307,7 +307,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
 
           {/* ── MDX Content ─────────────────────── */}
-          <article className="blog-content">
+          <article className="blog-content" data-cta="post_body">
             <MDXRemote
               source={post.content}
               components={MDX_COMPONENTS}
@@ -408,6 +408,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 href="/signup"
+                data-cta="post_end"
                 className="bg-foreground text-background inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
               >
                 Get Started Free →

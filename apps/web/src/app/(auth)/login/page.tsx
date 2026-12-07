@@ -10,6 +10,7 @@ import { AuthCard } from '@/components/auth/auth-card';
 import { AuthLayout } from '@/components/auth/auth-layout';
 import { Button } from '@/components/ui/button';
 import { FormField } from '@/components/ui/form-field';
+import { setPendingVerificationEmail } from '@/lib/pending-verification';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -73,7 +74,8 @@ export default function LoginPage() {
       // Check if verification is required
       if (data.requiresVerification) {
         toast.error('Please verify your email first');
-        router.push(`/verify-email?email=${encodeURIComponent(email)}`);
+        setPendingVerificationEmail(email);
+        router.push('/verify-email');
         return;
       }
 

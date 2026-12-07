@@ -1,15 +1,16 @@
 ---
-title: 'Forms'
+title: 'Forms API: Create, Update and Export Forms'
+sidebarTitle: 'Forms'
 description: 'OSForms forms API: create, list, update and delete forms, set redirects, allowed origins and honeypot fields, list submissions, and export them as CSV.'
 ---
 
-These endpoints are what the dashboard uses. They require your login session: the `ff_token` cookie, or the same JWT sent as `Authorization: Bearer <token>`. See [Auth](/docs/api-reference/auth).
+These endpoints are what the dashboard uses. They require your login session: the `ff_token` cookie, or the same JWT sent as `Authorization: Bearer <token>`. See [Auth](/api-reference/auth).
 
 <Note>
   To read submissions from your own server, use the [Pull
-  Submissions](/docs/api-reference/pull-submissions) API with an API key
-  instead. It's read-only, scoped to the forms you choose, and doesn't expire
-  like a login session.
+  Submissions](/api-reference/pull-submissions) API with an API key instead.
+  It's read-only, scoped to the forms you choose, and doesn't expire like a
+  login session.
 </Note>
 
 ## List forms

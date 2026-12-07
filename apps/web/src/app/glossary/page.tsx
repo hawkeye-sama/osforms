@@ -369,6 +369,7 @@ export default function GlossaryPage() {
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 href="/signup"
+                data-cta="glossary_end"
                 className="bg-foreground text-background inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
               >
                 Get Started Free →

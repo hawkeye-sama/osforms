@@ -214,6 +214,7 @@ All variables live in `apps/web/.env` (copy from [apps/web/.env.example](apps/we
 | `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | reCAPTCHA v3 site key for signup spam protection                | No       |
 | `RECAPTCHA_SECRET_KEY`           | reCAPTCHA v3 secret; turns the signup CAPTCHA on                | No       |
 | `RECAPTCHA_MIN_SCORE`            | Minimum reCAPTCHA score to allow signup (default 0.5)           | No       |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID`  | osforms.com's own site analytics only; leave blank              | No       |
 
 > `RESEND_API_KEY` is not used by the Resend email integration; each integration stores its own key.
 >
