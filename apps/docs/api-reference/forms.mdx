@@ -119,9 +119,17 @@ GET /api/v1/forms/{id}/submissions?page=1&limit=25
       "createdAt": "2026-10-02T09:14:03.120Z"
     }
   ],
-  "pagination": { "page": 1, "limit": 25, "total": 42, "totalPages": 2 }
+  "pagination": {
+    "page": 1,
+    "limit": 25,
+    "total": 42,
+    "totalPages": 2,
+    "hasMore": true
+  }
 }
 ```
+
+`total` counts every submission for the form, not just this page. Request the next `page` while `hasMore` is `true`.
 
 ## Integration logs for a submission
 

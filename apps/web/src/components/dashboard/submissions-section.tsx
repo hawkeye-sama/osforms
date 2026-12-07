@@ -54,12 +54,16 @@ interface SubmissionsSectionProps {
   formId: string;
 }
 
+const PAGE_SIZE = 20;
+
 export function SubmissionsSection({ formId }: SubmissionsSectionProps) {
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Pagination state
+  // Pagination state. `totalSubmissions` is the form's full count from the
+  // API; `submissions` holds only the pages loaded so far.
   const [submissionsPage, setSubmissionsPage] = useState(1);
+  const [totalSubmissions, setTotalSubmissions] = useState(0);
   const [hasMoreSubmissions, setHasMoreSubmissions] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
 
@@ -79,14 +83,15 @@ export function SubmissionsSection({ formId }: SubmissionsSectionProps) {
   const fetchSubmissions = useCallback(async () => {
     try {
       const res = await fetch(
-        `/api/v1/forms/${formId}/submissions?limit=20&page=1`
+        `/api/v1/forms/${formId}/submissions?limit=${PAGE_SIZE}&page=1`
       );
       if (res.ok) {
         const data = await res.json();
         setSubmissions(data.submissions);
         setSubmissionsPage(1);
+        setTotalSubmissions(data.pagination?.total ?? data.submissions.length);
         setHasMoreSubmissions(
-          data.pagination?.hasMore ?? data.submissions.length === 20
+          data.pagination?.hasMore ?? data.submissions.length === PAGE_SIZE
         );
       }
     } catch {
@@ -102,14 +107,17 @@ export function SubmissionsSection({ formId }: SubmissionsSectionProps) {
     try {
       const nextPage = submissionsPage + 1;
       const res = await fetch(
-        `/api/v1/forms/${formId}/submissions?limit=20&page=${nextPage}`
+        `/api/v1/forms/${formId}/submissions?limit=${PAGE_SIZE}&page=${nextPage}`
       );
       if (res.ok) {
         const data = await res.json();
         setSubmissions((prev) => [...prev, ...data.submissions]);
         setSubmissionsPage(nextPage);
+        if (typeof data.pagination?.total === 'number') {
+          setTotalSubmissions(data.pagination.total);
+        }
         setHasMoreSubmissions(
-          data.pagination?.hasMore ?? data.submissions.length === 20
+          data.pagination?.hasMore ?? data.submissions.length === PAGE_SIZE
         );
       }
     } catch {
@@ -276,7 +284,7 @@ export function SubmissionsSection({ formId }: SubmissionsSectionProps) {
           <div className="flex items-center gap-4">
             <button className="text-foreground border-primary flex items-center gap-2 border-b-2 px-3 py-1.5 text-sm font-medium">
               <Inbox className="h-4 w-4" />
-              Inbox ({submissions.length})
+              Inbox ({totalSubmissions})
             </button>
           </div>
           <Button
@@ -499,7 +507,10 @@ export function SubmissionsSection({ formId }: SubmissionsSectionProps) {
 
             {/* Load More Button */}
             {hasMoreSubmissions && (
-              <div className="flex justify-center pt-4">
+              <div className="flex flex-col items-center gap-2 pt-4">
+                <p className="text-muted-foreground text-xs">
+                  Showing {submissions.length} of {totalSubmissions}
+                </p>
                 <Button
                   variant="outline"
                   onClick={loadMoreSubmissions}

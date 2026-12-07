@@ -34,7 +34,8 @@ export async function GET(req: NextRequest, { params }: Params) {
 
   const [submissions, total] = await Promise.all([
     Submission.find({ formId: id })
-      .sort({ createdAt: -1 })
+      // _id breaks createdAt ties so skip/limit pages never repeat or drop rows.
+      .sort({ createdAt: -1, _id: -1 })
       .skip(skip)
       .limit(limit)
       .lean(),
@@ -78,6 +79,12 @@ export async function GET(req: NextRequest, { params }: Params) {
 
   return NextResponse.json({
     submissions: submissionsWithStats,
-    pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+      hasMore: skip + submissions.length < total,
+    },
   });
 }
